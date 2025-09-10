@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Gestion des Documents</title>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), #1a252f);
+            color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+        }
+
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard Container */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            background: rgba(231, 76, 60, 0.1);
+            border-radius: 50%;
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .card h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 3px;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            flex: 1;
+            line-height: 1.8;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f8fafc;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(41, 128, 185, 0.3);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        /* Results Section */
+        .results {
+            margin-top: 1.5rem;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.25rem;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .results h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .results ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .results li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .results li:last-child {
+            border-bottom: none;
+        }
+
+        /* Alert Messages */
+        .alert {
+            margin-top: 1.5rem;
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .alert-danger {
+            background-color: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #ef5350;
+        }
+
+        .alert-success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid #4caf50;
+        }
+
+        .alert i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+                text-align: center;
+            }
+
+            .navbar-brand {
+                margin-bottom: 1rem;
+            }
+
+            .navbar-nav {
+                margin-top: 1rem;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .nav-link {
+                margin: 0.5rem 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-container {
+                padding: 0 1rem;
+            }
+
+            .card-content {
+                padding: 1.5rem;
+            }
+
+            .card-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🔷 Navbar -->
+    <header class="navbar">
+        <a href="{% url 'dataa:home' %}" class="navbar-brand">
+            <i class="fas fa-file-alt"></i>
+            Gestion des Documents
+        </a>
+        <ul class="navbar-nav">
+            <li><a href="{% url 'dataa:home' %}" class="nav-link"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="{% url 'dataa:dashboard' %}" class="nav-link active"><i class="fas fa-tachometer-alt"></i> page de traitement </a></li>
+            <li><a href="{% url 'dataa:profile' %}" class="nav-link"><i class="fas fa-user"></i> Profil</a></li>
+            <li>
+                <form method="post" action="{% url 'dataa:logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-link" style="background: none; border: none; cursor: pointer; padding: 0;">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </header>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <header class="page-header">
+            <h1> Gestion des Documents</h1>
+            <p>Gérez et comparez facilement vos documents avec nos outils avancés</p>
+        </header>
+
+    <!-- 🔷 Grille de cartes -->
+    <div class="cards-grid">
+        <!-- Carte 1 : Comparaison TXT -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Comparaison de fichiers" class="card-image">
+            <div class="card-content">
+                <div class="card-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h2>Comparaison de fichiers TXT</h2>
+                <p>Comparez le contenu de deux fichiers texte pour identifier les différences et les similitudes en quelques secondes.</p>
+                
+                <form id="txtForm" enctype="multipart/form-data" method="post" action="{% url 'dataa:compare_documents_view' %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="fichier1">Premier fichier (.txt)</label>
+                        <input type="file" name="fichier1" id="fichier1" class="form-control" accept=".txt" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fichier2">Deuxième fichier (.txt)</label>
+                        <input type="file" name="fichier2" id="fichier2" class="form-control" accept=".txt" required>
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        <i class="fas fa-exchange-alt"></i> Comparer les fichiers
+                    </button>
+                </form>
+                
+                <div id="resultats" class="results" style="display: none; margin-top: 1.5rem;">
+                    <div id="result-content"></div>
+                </div>
+            </div>
+        </div>
+<!-- Carte 2 : Détection de doublons -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Détection de doublons" class="card-image">
+    <div class="card-content">
+        <div class="card-icon">
+            <i class="fas fa-clone"></i>
+        </div>
+        <h2>Détection de doublons</h2>
+        <p>Identifiez et supprimez rapidement les doublons dans vos fichiers pour une meilleure organisation de vos données.</p>
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="metier_file">Fichier à analyser</label>
+                <input type="file" name="metier_file" id="metier_file" class="form-control" accept=".txt" required>
+            </div>
+            
+            <button type="submit" class="btn">
+                <i class="fas fa-search"></i> Vérifier les doublons
+            </button>
+        </form>
+
+        {% if message_doublon %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> {{ message_doublon }}
+            </div>
+        {% endif %}
+
+        {% if doublons %}
+            <div class="results">
+                <h3><i class="fas fa-exclamation-triangle"></i> Doublons détectés :</h3>
+                <ul>
+                    {% for ligne in doublons %}
+                        <li>{{ ligne }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+       
+    </div>
+</div>
+<!-- Carte 3 : Comparaison avec JSON -->
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Comparaison JSON" class="card-image">
+    <div class="card-content">
+        <div class="card-icon">
+            <i class="fas fa-code"></i>
+        </div>
+        <h2>Comparaison avec JSON</h2>
+        <p>Comparez un fichier chemin.txt avec un fichier JSON pour une analyse approfondie de vos données structurées.</p>
+        
+        <!-- 🟢 on met le bon nom d’URL -->
+        <form id="compareJsonForm" enctype="multipart/form-data" method="post" action="{% url 'dataa:compare_chemin_with_json_view' %}">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="chemin_file_json">Fichier chemin.txt</label>
+                <!-- 🟢 on change le name en chemin_file -->
+                <input type="file" name="chemin_file" id="chemin_file_json" class="form-control" accept=".txt" required>
+            </div>
+
+            <div class="form-group">
+                <label for="recap_file">Fichier recap.json</label>
+                <input type="file" name="recap_file" id="recap_file" class="form-control" accept=".json" required>
+            </div>
+
+            <button type="submit" class="btn">
+                <i class="fas fa-code-compare"></i> Comparer avec JSON
+            </button>
+        </form>
+
+        <div id="resultats_json" class="results" style="display: none;">
+            <div id="result-content-json"></div>
+        </div>
+    </div>
+</div>
+
+    <!-- 🔷 JS AJAX -->
+    <script>
+    function afficherResultats(data) {
+        const container = document.getElementById('result-content');
+        container.innerHTML = '';
+        const message = document.createElement('p');
+        message.textContent = data.message;
+        message.className = 'alert';
+        container.appendChild(message);
+
+        if (data.differences) {
+            for (const [cle, lignes] of Object.entries(data.differences)) {
+                const titre = document.createElement('h4');
+                titre.textContent = cle;
+                container.appendChild(titre);
+                const liste = document.createElement('ul');
+                lignes.forEach(ligne => {
+                    const li = document.createElement('li');
+                    li.textContent = ligne;
+                    liste.appendChild(li);
+                });
+                container.appendChild(liste);
+            }
+        }
+
+        document.getElementById('resultats').style.display = 'block';
+    }
+
+    document.getElementById('txtForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+        fetch(form.action, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': form.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => afficherResultats(data))
+        .catch(error => console.error('Erreur comparaison :', error));
+    });
+
+    document.getElementById('compareJsonForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+        fetch(form.action, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': form.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            const container = document.getElementById('result-content-json');
+            container.innerHTML = '';
+            const message = document.createElement('p');
+            message.textContent = data.message;
+            message.className = 'alert';
+            container.appendChild(message);
+
+            if (data.differences) {
+                for (const [cle, lignes] of Object.entries(data.differences)) {
+                    const titre = document.createElement('h4');
+                    titre.textContent = cle;
+                    container.appendChild(titre);
+                    const liste = document.createElement('ul');
+                    lignes.forEach(ligne => {
+                        const li = document.createElement('li');
+                        li.textContent = ligne;
+                        liste.appendChild(li);
+                    });
+                    container.appendChild(liste);
+                }
+            }
+
+            document.getElementById('resultats_json').style.display = 'block';
+        })
+        .catch(error => console.error('Erreur JSON :', error));
+    });
+    </script>
+
+</body>
+</html>

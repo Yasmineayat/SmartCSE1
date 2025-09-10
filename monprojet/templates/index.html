@@ -1,0 +1,550 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} الخزينة العامة للمملكة المغربية - Trésorerie Générale Du Royaume{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --primary-color: #284766ff;       /* à la place de #0d47a1 */
+    --secondary-color: #284766ff;     /* à la place de #1565c0 */
+    --accent-color: #e7b13cff;        /* à la place de #ff6d00 */
+    --light-bg: #284766ff;             /* à la place de #f8f9fa */
+    --dark-text: #e79a0cff;            /* un peu plus doux que #212529 */
+    --light-text: #ffffff;
+    --shadow: 0 10px 30px rgba(218, 211, 211, 0.1);
+}
+.hero-section {
+    background: url("{% static 'image/tgr2.avif' %}") no-repeat center center;
+    background-size: cover;
+    color: var(--light-text);
+    padding: 6rem 0 4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+
+
+/* Ton contenu passe au-dessus de l'image et du voile */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+    text-shadow: 0 2px 4px white(245, 245, 245, 0.15);
+}
+
+.hero-description {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    opacity: 3.8;
+    color: #fdf5f5ff;
+}
+
+.btn-hero {
+    background-color: var(--accent-color);
+    color: var(--light-text);
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-hero:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    background-color: #e99e3cff;
+    color: var(--light-text);
+}
+
+/* Features Section */
+.features-section {
+    padding: 5rem 0;
+    background-color: var(--light-bg);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+.section-title h2 {
+    color: #ffffff;
+
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-title p {
+    color: #eb7d17ff;
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    line-height: 1.8;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 2px;
+}
+
+.features-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.feature-card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 0;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    height: 100%;
+    border: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.feature-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.feature-content {
+    padding: 2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    background: rgba(231, 76, 60, 0.1);
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    text-align: center;
+    border-radius: 50%;
+}
+
+.feature-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+    font-size: 1.5rem;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.feature-card h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: var(--accent-color);
+    border-radius: 3px;
+}
+
+.feature-card p {
+    color: #eb7d17ff;
+    margin-bottom: 1.5rem;
+    flex: 1;
+    line-height: 1.8;
+}
+
+.feature-link {
+    display: inline-block;
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: auto;
+    transition: all 0.3s ease;
+}
+
+.feature-link i {
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+}
+
+.feature-link:hover {
+    color: var(--accent-color);
+}
+
+.feature-link:hover i {
+    transform: translateX(5px);
+}
+
+/* News Section */
+.news-section {
+    padding: 5rem 0;
+}
+
+.news-card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+}
+
+.news-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.news-card .card-body {
+    padding: 1.5rem;
+}
+
+.news-card .card-title {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.news-card .card-text {
+    color: #eb7d17ff;
+    margin-bottom: 1.5rem;
+}
+
+.news-date {
+    display: flex;
+    align-items: center;
+    color: #eb7d17ff;
+    font-size: 0.9rem;
+}
+
+.news-date i {
+    margin-right: 0.5rem;
+    color: var(--accent-color);
+}
+
+/* Stats Section */
+.stats-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--light-text);
+    padding: 4rem 0;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--accent-color);
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-description {
+        font-size: 1.1rem;
+    }
+    
+    .feature-card {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content text-center animate-fade-in-up">
+            <img src="{% static 'image/tgr2.avif' %}" alt="Logo" style="height: 40px;">
+
+            <h1 class="hero-title">Trésorerie Générale du Royaume<br>الخزينة العامة للمملكة المغربية</h1>
+            <p class="hero-description">Au service du développement économique et social du Royaume</p>
+            <a href="#services" class="btn btn-hero">Découvrir nos services</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="features-container">
+        <div class="section-title">
+            <h2>Nos Services</h2>
+            <p>Découvrez nos services dédiés à la gestion et à l'optimisation de vos documents financiers</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <!-- Carte 1 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="feature-card animate-fade-in-up delay-1">
+                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
+                         alt="Comparaison de fichiers" class="feature-image">
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3>Comparaison de Fichiers</h3>
+                        <p>Comparez facilement deux fichiers texte pour identifier les différences et les similitudes en quelques secondes. Parfait pour l'analyse des données financières.</p>
+                        <a href="{% url 'dataa:compare_documents_view' %}" class="feature-link">
+                            Essayer maintenant <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Carte 2 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="feature-card animate-fade-in-up delay-2">
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
+                         alt="Détection de doublons" class="feature-image">
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-clone"></i>
+                        </div>
+                        <h3>Détection de Doublons</h3>
+                        <p>Identifiez et supprimez rapidement les doublons dans vos fichiers pour une meilleure gestion et organisation de vos données financières.</p>
+                        <a href="#" class="feature-link">
+                            Découvrir <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Carte 3 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="feature-card animate-fade-in-up delay-3">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
+                         alt="Conversion JSON" class="feature-image">
+                    <div class="feature-content">
+                        <div class="feature-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>Comparaison avec JSON</h3>
+                        <p>Comparez vos fichiers texte avec des données JSON pour une analyse approfondie et une intégration simplifiée avec vos systèmes existants.</p>
+                        <a href="{% url 'dataa:compare_metier_with_json_view' %}" class="feature-link">
+                            Commencer <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="100">68ANS</div>
+                    <div class="stat-label">Années d'expérience</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="1000">313</div>
+                    <div class="stat-label">Agences</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="50000">6 000</div>
+                    <div class="stat-label">Agents</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="36">16</div>
+                    <div class="stat-label">Régions couvertes</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- News Section -->
+<section class="news-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Actualités Récentes</h2>
+            <p>Restez informé des dernières actualités de la Trésorerie Générale</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card news-card">
+                    <img src="https://www.finances.gov.ma/Publication/Image/actualite1.jpg" class="card-img-top" alt="Actualité 1">
+                    <div class="card-body">
+                        <span class="news-date"><i class="bi bi-calendar"></i> 15 Juillet 2023</span>
+                        <h5 class="card-title">Modernisation des services financiers</h5>
+                        <p class="card-text">Lancement de nouveaux services en ligne pour faciliter les démarches des usagers.</p>
+                        <a href="#" class="btn btn-outline-primary">Lire la suite</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card news-card">
+                    <img src="https://www.finances.gov.ma/Publication/Image/actualite2.jpg" class="card-img-top" alt="Actualité 2">
+                    <div class="card-body">
+                        <span class="news-date"><i class="bi bi-calendar"></i> 1 Juillet 2023</span>
+                        <h5 class="card-title">Rapport annuel 2022</h5>
+                        <p class="card-text">Publication du rapport annuel sur la situation des finances publiques.</p>
+                        <a href="#" class="btn btn-outline-primary">Télécharger</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card news-card">
+                    <img src="https://www.finances.gov.ma/Publication/Image/actualite3.jpg" class="card-img-top" alt="Actualité 3">
+                    <div class="card-body">
+                        <span class="news-date"><i class="bi bi-calendar"></i> 20 Juin 2023</span>
+                        <h5 class="card-title">Formation des agents</h5>
+                        <p class="card-text">Programme de formation continue pour le renforcement des compétences.</p>
+                        <a href="#" class="btn btn-outline-primary">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="#" class="btn btn-primary">Voir toutes les actualités</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Animation des statistiques
+    function animateStats() {
+        const statNumbers = document.querySelectorAll('.stat-number');
+        
+        statNumbers.forEach(stat => {
+            const target = parseInt(stat.getAttribute('data-count'));
+            const duration = 2000; // 2 secondes
+            const step = (target * 10) / duration;
+            let current = 0;
+            
+            const updateNumber = () => {
+                current += step;
+                if (current < target) {
+                    stat.textContent = Math.floor(current).toLocaleString();
+                    requestAnimationFrame(updateNumber);
+                } else {
+                    stat.textContent = target.toLocaleString();
+                }
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    updateNumber();
+                    observer.unobserve(stat);
+                }
+            });
+            
+            observer.observe(stat);
+        });
+    }
+    
+    // Démarrer l'animation lorsque le document est chargé
+    document.addEventListener('DOMContentLoaded', animateStats);
+    
+    // Animation au défilement
+    const animateOnScroll = () => {
+        const elements = document.querySelectorAll('.animate-fade-in-up');
+        
+        elements.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+            
+            if (elementTop < windowHeight - 100) {
+                element.style.opacity = '1';
+                element.style.transform = 'translateY(0)';
+            }
+        });
+    };
+    
+    // Écouter l'événement de défilement
+    window.addEventListener('scroll', animateOnScroll);
+    
+    // Déclencher une première fois au chargement
+    window.addEventListener('load', animateOnScroll);
+</script>
+{% endblock %}

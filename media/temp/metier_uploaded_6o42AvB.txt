@@ -1,0 +1,37 @@
+Trimestre; annee;Nom du PDF;Statut
+T1 2024;2024-01-05;bulletin_paie_AYACHY_001.pdf;Validé
+T1 2024;2024-01-10;releve_mandat_047TGR.pdf;Validé
+T1 2024;2024-01-12;etat_paiement_45678.pdf;Validé
+T1 2024;2024-01-15;ordonnancement_001.pdf;Annulé
+T1 2024;2024-01-20;bordereau_versement_0009.pdf;Validé
+T1 2024;2024-01-25;bulletin_paie_KHADRA_002.pdf;Validé
+T2 2024;2024-04-01;bulletin_paie_YOUSSEF_003.pdf;Validé
+T2 2024;2024-04-05;releve_mandat_102TGR.pdf;Validé
+T2 2024;2024-04-10;etat_paiement_87654.pdf;Annulé
+
+
+T1 2024;2024-01-25;bulletin_paie_KHADRA_002.pdf;Validé
+T2 2024;2024-04-01;bulletin_paie_YOUSSEF_003.pdf;Validé
+T2 2024;2024-04-05;releve_mandat_102TGR.pdf;Validé
+T2 2024;2024-04-10;etat_paiement_87654.pdf;Annulé
+
+
+
+
+
+
+T2 2024;2024-04-12;ordonnancement_002.pdf;Validé
+T2 2024;2024-04-20;bordereau_versement_0101.pdf;Plus
+T2 2024;2024-04-25;bulletin_paie_ZAHRA_004.pdf;Validé
+T3 2024;2024-07-03;bulletin_paie_RABIA_005.pdf;Validé
+T3 2024;2024-07-08;releve_mandat_201TGR.pdf;Validé
+T3 2024;2024-07-10;etat_paiement_10245.pdf;Validé
+T3 2024;2024-07-15;ordonnancement_003.pdf;Plus
+T3 2024;2024-07-20;bordereau_versement_0112.pdf;Annulé
+T3 2024;2024-07-22;bulletin_paie_MOUNIR_006.pdf;Validé
+T4 2024;2024-10-01;bulletin_paie_SALMA_007.pdf;Validé
+T4 2024;2024-10-06;releve_mandat_378TGR.pdf;Validé
+T4 2024;2024-10-10;etat_paiement_99987.pdf;Annulé
+T4 2024;2024-10-15;ordonnancement_004.pdf;Validé
+T4 2024;2024-10-20;bordereau_versement_0225.pdf;Validé
+T4 2024;2024-10-25;bulletin_paie_IMANE_008.pdf;Validé

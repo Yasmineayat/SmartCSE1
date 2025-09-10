@@ -1,0 +1,87 @@
+{
+  "recapitulatif": {
+    "trimestres": {
+      "T1 2024": {
+        "attendus": [
+          "bulletin_paie_AYACHY_001.pdf",
+          "releve_mandat_047TGR.pdf",
+          "etat_paiement_45678.pdf",
+          "ordonnancement_001.pdf",
+          "bordereau_versement_0009.pdf",
+          "bulletin_paie_KHADRA_002.pdf"
+        ],
+        "presents": [
+          "bulletin_paie_AYACHY_001.pdf",
+          "releve_mandat_047TGR.pdf",
+          "etat_paiement_45678.pdf",
+          "ordonnancement_001.pdf",
+          "bordereau_versement_0009.pdf",
+          "bulletin_paie_KHADRA_002.pdf"
+        ],
+        "manquants": []
+      },
+      "T2 2024": {
+        "attendus": [
+          "bulletin_paie_YOUSSEF_003.pdf",
+          "releve_mandat_102TGR.pdf",
+          "etat_paiement_87654.pdf",
+          "ordonnancement_002.pdf",
+          "bordereau_versement_0101.pdf",
+          "bulletin_paie_ZAHRA_004.pdf"
+        ],
+        "presents": [
+          "bulletin_paie_YOUSSEF_003.pdf",
+          "releve_mandat_102TGR.pdf",
+          "etat_paiement_87654.pdf",
+          "ordonnancement_002.pdf",
+          "bordereau_versement_0101.pdf",
+          "bulletin_paie_ZAHRA_004.pdf"
+        ],
+        "manquants": []
+      },
+      "T3 2024": {
+        "attendus": [
+          "bulletin_paie_RABIA_005.pdf",
+          "releve_mandat_201TGR.pdf",
+          "etat_paiement_10245.pdf",
+          "ordonnancement_003.pdf",
+          "bordereau_versement_0112.pdf",
+          "bulletin_paie_MOUNIR_006.pdf"
+        ],
+        "presents": [
+          "bulletin_paie_RABIA_005.pdf",
+          "releve_mandat_201TGR.pdf",
+          "etat_paiement_10245.pdf",
+          "ordonnancement_003.pdf",
+          "bordereau_versement_0112.pdf",
+          "bulletin_paie_MOUNIR_006.pdf"
+        ],
+        "manquants": []
+      },
+      "T4 2024": {
+        "attendus": [
+          "bulletin_paie_SALMA_007.pdf",
+          "releve_mandat_378TGR.pdf",
+          "etat_paiement_99987.pdf",
+          "ordonnancement_004.pdf",
+          "bordereau_versement_0225.pdf",
+          "bulletin_paie_IMANE_008.pdf"
+        ],
+        "presents": [
+          "bulletin_paie_SALMA_007.pdf",
+          "releve_mandat_378TGR.pdf",
+          "etat_paiement_99987.pdf",
+          "ordonnancement_004.pdf",
+          "bordereau_versement_0225.pdf",
+          "bulletin_paie_IMANE_008.pdf"
+        ],
+        "manquants": []
+      }
+    },
+    "synthese_globale": {
+      "total_attendus": 24,
+      "total_presents": 24,
+      "total_manquants": 0
+    }
+  }
+}
